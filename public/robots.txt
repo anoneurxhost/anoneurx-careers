@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /internships/apply
+Disallow: /hackathon/apply
+Disallow: /join-dev-team/apply
+Disallow: /opportunities/apply
+Disallow: /auth
+Disallow: /login
+Disallow: /signup
+
+Sitemap: https://careers.anoneurx.com/sitemap.xml
