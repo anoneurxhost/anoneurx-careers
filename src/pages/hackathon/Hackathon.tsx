@@ -3,29 +3,23 @@ import { Link } from "react-router-dom";
 import PageTransition from "@/components/PageTransition";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { CheckCircle, UserPlus, Code, Trophy, Calendar, Users } from "lucide-react";
+import { CheckCircle, UserPlus, Calendar } from "lucide-react";
 
 const Hackathon = () => {
   const upcomingEvents = [
     {
       title: "AI Innovation Hackathon 2024",
       date: "March 15-17, 2024",
-      participants: "500+ registered",
-      prize: "$50,000",
       themes: ["AI/ML", "Healthcare", "Sustainability"]
     },
     {
       title: "Blockchain BuildOut",
       date: "April 22-24, 2024", 
-      participants: "300+ registered",
-      prize: "$30,000",
       themes: ["DeFi", "NFTs", "Web3"]
     },
     {
       title: "Quantum Computing Challenge",
       date: "May 10-12, 2024",
-      participants: "150+ registered", 
-      prize: "$75,000",
       themes: ["Quantum Algorithms", "Hardware", "Applications"]
     }
   ];
@@ -46,7 +40,7 @@ const Hackathon = () => {
                   Hackathon Hub
                 </h1>
                 <p className="text-xl text-gray-300 max-w-4xl mx-auto mb-12 leading-relaxed">
-                  Join the most innovative hackathons or verify your participation. Build, compete, and win amazing prizes!
+                  Join the most innovative hackathons or verify your participation. Build and compete!
                 </p>
               </div>
             </div>
@@ -131,14 +125,6 @@ const Hackathon = () => {
                                 <Calendar className="w-4 h-4 mr-1" />
                                 {event.date}
                               </div>
-                              <div className="flex items-center">
-                                <Users className="w-4 h-4 mr-1" />
-                                {event.participants}
-                              </div>
-                              <div className="flex items-center">
-                                <Trophy className="w-4 h-4 mr-1" />
-                                {event.prize}
-                              </div>
                             </div>
                           </div>
                         </div>
@@ -154,26 +140,6 @@ const Hackathon = () => {
                       </CardContent>
                     </Card>
                   ))}
-                </div>
-              </div>
-
-              {/* Stats Section */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-white mb-2">50+</div>
-                  <div className="text-gray-300 text-sm">Hackathons Hosted</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-white mb-2">2000+</div>
-                  <div className="text-gray-300 text-sm">Participants</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-white mb-2">$500K+</div>
-                  <div className="text-gray-300 text-sm">Prize Money</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-white mb-2">100+</div>
-                  <div className="text-gray-300 text-sm">Winning Projects</div>
                 </div>
               </div>
             </div>

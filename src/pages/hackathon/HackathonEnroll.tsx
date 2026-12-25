@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, Users, Trophy, MapPin, Clock } from "lucide-react";
+import { Calendar, Users, MapPin, Clock } from "lucide-react";
 import { UnifiedApplyForm } from "@/components/forms/UnifiedApplyForm";
 
 const HackathonEnroll = () => {
@@ -31,7 +31,6 @@ const HackathonEnroll = () => {
       location: "San Francisco, CA",
       duration: "48 hours",
       maxTeamSize: 4,
-      prize: "$50,000",
       themes: ["AI/ML", "Healthcare", "Sustainability"],
       description:
         "Build AI solutions that address real-world challenges in healthcare, climate change, and social impact.",
@@ -45,7 +44,6 @@ const HackathonEnroll = () => {
       location: "Austin, TX",
       duration: "54 hours",
       maxTeamSize: 5,
-      prize: "$30,000",
       themes: ["DeFi", "NFTs", "Web3"],
       description:
         "Create the next generation of decentralized applications and blockchain solutions.",
@@ -59,7 +57,6 @@ const HackathonEnroll = () => {
       location: "Boston, MA",
       duration: "48 hours",
       maxTeamSize: 3,
-      prize: "$75,000",
       themes: ["Quantum Algorithms", "Hardware", "Applications"],
       description:
         "Push the boundaries of quantum computing with practical applications and algorithms.",
@@ -141,10 +138,6 @@ const HackathonEnroll = () => {
                           <div className="flex items-center">
                             <Clock className="w-4 h-4 mr-2" />
                             {event.duration}
-                          </div>
-                          <div className="flex items-center">
-                            <Trophy className="w-4 h-4 mr-2" />
-                            {event.prize} prize
                           </div>
                           <div className="flex items-center">
                             <Users className="w-4 h-4 mr-2" />

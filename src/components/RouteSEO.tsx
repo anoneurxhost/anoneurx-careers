@@ -23,7 +23,7 @@ type Entry = {
 
 // Exact-path map. For dynamic routes we fall back to pattern matching below.
 const map: Record<string, Entry> = {
-  "/careers/hackathon": { title: "Upcoming Hackathons — Anoneurx", description: "Dates, themes and prizes of Anoneurx hackathon events, and how to apply." },
+  "/careers/hackathon": { title: "Upcoming Hackathons — Anoneurx", description: "Dates and themes of Anoneurx hackathon events, and how to apply." },
   "/hackathon/enroll": { title: "Hackathon Registration — Anoneurx", description: "Choose an Anoneurx hackathon event and register yourself or your team." },
   "/careers/submissions": { title: "Submitted Projects — Anoneurx Careers", description: "Projects submitted by Anoneurx participants." },
   "/other-opportunities": { title: "Other Opportunities — Anoneurx", description: "Fellowships, grants, incubation and global exchange opportunities at Anoneurx." },

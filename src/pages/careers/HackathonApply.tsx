@@ -2,15 +2,15 @@ import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Calendar, Users, Trophy, MapPin, Clock, Search, Send, ArrowLeft } from "lucide-react";
+import { Calendar, MapPin, Clock, Search, Send, ArrowLeft } from "lucide-react";
 import { UnifiedApplyForm } from "@/components/forms/UnifiedApplyForm";
 import ApplyShell from "@/components/ApplyShell";
 
 const upcomingEvents = [
-  { id: "ai-innovation-2024", title: "AI Innovation Hackathon", date: "Mar 15-17", location: "San Francisco", duration: "48h", maxTeamSize: 4, prize: "$50K", themes: ["AI", "Health"], description: "Build AI for healthcare and sustainability.", spotsLeft: 45, accent: "text-blue-400" },
-  { id: "blockchain-buildout-2024", title: "Blockchain BuildOut", date: "Apr 22-24", location: "Austin", duration: "54h", maxTeamSize: 5, prize: "$30K", themes: ["DeFi", "Web3"], description: "Build the next-gen decentralized apps.", spotsLeft: 67, accent: "text-blue-400" },
-  { id: "quantum-challenge-2024", title: "Quantum Challenge", date: "May 10-12", location: "Boston", duration: "48h", maxTeamSize: 3, prize: "$75K", themes: ["Quantum", "Algos"], description: "Practical quantum computing applications.", spotsLeft: 23, accent: "text-emerald-400" },
-  { id: "climate-hack-2024", title: "Climate Hack", date: "Jun 8-10", location: "Online", duration: "48h", maxTeamSize: 4, prize: "$25K", themes: ["Climate", "IoT"], description: "Tech that reduces carbon footprint.", spotsLeft: 88, accent: "text-cyan-400" },
+  { id: "ai-innovation-2024", title: "AI Innovation Hackathon", date: "Mar 15-17", location: "San Francisco", duration: "48h", maxTeamSize: 4, themes: ["AI", "Health"], description: "Build AI for healthcare and sustainability.", spotsLeft: 45 },
+  { id: "blockchain-buildout-2024", title: "Blockchain BuildOut", date: "Apr 22-24", location: "Austin", duration: "54h", maxTeamSize: 5, themes: ["DeFi", "Web3"], description: "Build the next-gen decentralized apps.", spotsLeft: 67 },
+  { id: "quantum-challenge-2024", title: "Quantum Challenge", date: "May 10-12", location: "Boston", duration: "48h", maxTeamSize: 3, themes: ["Quantum", "Algos"], description: "Practical quantum computing applications.", spotsLeft: 23 },
+  { id: "climate-hack-2024", title: "Climate Hack", date: "Jun 8-10", location: "Online", duration: "48h", maxTeamSize: 4, themes: ["Climate", "IoT"], description: "Tech that reduces carbon footprint.", spotsLeft: 88 },
 ];
 
 const HackathonApply = () => {
@@ -60,8 +60,7 @@ const HackathonApply = () => {
                 <div className="flex items-center"><Calendar className="w-3 h-3 mr-2 text-gray-600" />{e.date}</div>
                 <div className="flex items-center"><MapPin className="w-3 h-3 mr-2 text-gray-600" />{e.location}</div>
                 <div className="flex items-center"><Clock className="w-3 h-3 mr-2 text-gray-600" />{e.duration}</div>
-                <div className="flex items-center justify-between">
-                  <span className="flex items-center"><Trophy className={`w-3 h-3 mr-2 ${e.accent}`} /><span className={e.accent}>{e.prize}</span></span>
+                <div className="flex items-center justify-end">
                   <span className="text-gray-500">{e.spotsLeft} left</span>
                 </div>
               </div>
