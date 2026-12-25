@@ -2,7 +2,7 @@ import { Github, Youtube, Instagram, Linkedin, MessageCircle } from "lucide-reac
 import { Link, useLocation } from "react-router-dom";
 import { SiHuggingface } from "@icons-pack/react-simple-icons";
 
-export const SocialRow = () => {
+export const SocialRow = ({ className = "flex-nowrap" }: { className?: string }) => {
   const socialLinks = [
     { icon: <Youtube className="w-5 h-5" />, href: "https://youtube.com/@anoneurx", label: "YouTube", color: "text-red-500" },
     { icon: <Instagram className="w-5 h-5" />, href: "https://instagram.com/@anoneurx", label: "Instagram", color: "text-rose-500" },
@@ -45,7 +45,7 @@ export const SocialRow = () => {
   ];
 
   return (
-    <div className="flex flex-nowrap items-center gap-1.5 pt-2">
+    <div className={`flex items-center gap-1.5 pt-2 ${className}`}>
       {socialLinks.map((social, idx) => (
         <a
           key={idx}

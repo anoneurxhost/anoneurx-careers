@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Calendar, MapPin, Clock, FileCheck, Send, Flame } from "lucide-react";
 import PageTransition from "@/components/PageTransition";
+import { ApplyButton, StayUpdated } from "@/components/Applications";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 
@@ -19,7 +20,6 @@ const Hackathon = () => {
       maxTeamSize: 4,
       themes: ["Climate", "IoT", "Energy"],
       description: "Tech that fights climate change and reduces emissions.",
-      spotsLeft: 88,
       gradient: "from-cyan-500/20 to-blue-500/20",
     },
     {
@@ -31,7 +31,6 @@ const Hackathon = () => {
       maxTeamSize: 4,
       themes: ["AI/ML", "Healthcare", "Sustainability"],
       description: "Build AI solutions addressing real-world challenges in healthcare and climate change.",
-      spotsLeft: 45,
       gradient: "from-blue-500/20 to-cyan-500/20",
     },
     {
@@ -43,7 +42,6 @@ const Hackathon = () => {
       maxTeamSize: 5,
       themes: ["DeFi", "NFTs", "Web3"],
       description: "Create the next generation of decentralized applications and blockchain solutions.",
-      spotsLeft: 67,
       gradient: "from-blue-500/20 to-rose-500/20",
     },
     {
@@ -55,7 +53,6 @@ const Hackathon = () => {
       maxTeamSize: 3,
       themes: ["Quantum Algorithms", "Hardware", "Applications"],
       description: "Push the boundaries of quantum computing with practical applications.",
-      spotsLeft: 23,
       gradient: "from-emerald-500/20 to-teal-500/20",
     },
   ];
@@ -89,15 +86,16 @@ const Hackathon = () => {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button variant="glass" size="lg" className="px-8" onClick={() => navigate('/careers/hackathon/apply')}>
+                <ApplyButton to="/careers/hackathon/apply" variant="glass" size="lg" className="px-8">
                   <Send className="w-5 h-5 mr-2" />
                   Register Now
-                </Button>
+                </ApplyButton>
                 <Button variant="outline" size="lg" className="px-8" onClick={() => navigate('/verify?mode=hackathon')}>
                   <FileCheck className="w-5 h-5 mr-2" />
                   Check Status
                 </Button>
               </div>
+              <StayUpdated className="mt-10" />
             </motion.div>
           </div>
         </section>
@@ -107,7 +105,7 @@ const Hackathon = () => {
           <div className="container mx-auto max-w-6xl">
             <div className="text-center mb-14">
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">Upcoming Hackathons</h2>
-              <p className="text-gray-400">Register now — spots are limited</p>
+              <p className="text-gray-400">Follow us to hear when registration opens</p>
             </div>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -144,9 +142,6 @@ const Hackathon = () => {
                         <div className="flex items-center text-gray-400">
                           <Clock className="w-4 h-4 mr-2.5 text-gray-600" />
                           {event.duration}
-                        </div>
-                        <div className="flex items-center justify-end">
-                          <span className="text-xs text-gray-500">{event.spotsLeft} spots left</span>
                         </div>
                       </div>
                     </CardContent>

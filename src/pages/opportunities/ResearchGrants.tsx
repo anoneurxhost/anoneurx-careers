@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import PageTransition from "@/components/PageTransition";
+import { ApplyButton, StayUpdated } from "@/components/Applications";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -70,6 +71,7 @@ const ResearchGrants = () => {
                   Fund your groundbreaking research with available grants and funding programs
                 </p>
               </div>
+              <StayUpdated />
             </div>
           </section>
 
@@ -128,7 +130,7 @@ const ResearchGrants = () => {
                         </ul>
                       </div>
 
-                      <Button
+                      <ApplyButton
                         className="w-full bg-green-600 hover:bg-green-700 text-white"
                         onClick={() => {
                           setSelectedGrant(grant);
@@ -136,7 +138,7 @@ const ResearchGrants = () => {
                         }}
                       >
                         Apply
-                      </Button>
+                      </ApplyButton>
                     </CardContent>
                   </Card>
                 ))}

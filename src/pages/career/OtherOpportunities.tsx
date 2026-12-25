@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import PageTransition from "@/components/PageTransition";
+import { StayUpdated } from "@/components/Applications";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -50,6 +51,7 @@ const OtherOpportunities = () => {
                   Check Status
                 </Button>
               </div>
+              <StayUpdated className="mt-10" />
             </motion.div>
           </div>
         </section>

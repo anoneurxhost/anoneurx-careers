@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import PageTransition from "@/components/PageTransition";
+import { ApplyButton, StayUpdated } from "@/components/Applications";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { CheckCircle, UserPlus, Calendar } from "lucide-react";
@@ -80,7 +81,7 @@ const Hackathon = () => {
                 </Link>
 
                 {/* Enroll Card */}
-                <Link to="/hackathon/enroll">
+                <div>
                   <Card className="bg-white/10 border-white/20 backdrop-blur-sm hover:bg-white/15 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/20 group h-full">
                     <CardHeader className="text-center">
                       <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-blue-500 to-sky-600 flex items-center justify-center text-white">
@@ -100,13 +101,15 @@ const Hackathon = () => {
                         <li>• Resource access</li>
                         <li>• Mentorship support</li>
                       </ul>
-                      <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white">
+                      <ApplyButton to="/hackathon/enroll" className="w-full bg-blue-600 hover:bg-blue-700 text-white">
                         Enroll Today
-                      </Button>
+                      </ApplyButton>
                     </CardContent>
                   </Card>
-                </Link>
+                </div>
               </div>
+
+              <StayUpdated className="mb-12" />
 
               {/* Upcoming Events */}
               <div className="mb-12">

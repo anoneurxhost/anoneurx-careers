@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Users, Trophy, Rocket, ArrowRight, Code, Sparkles, GraduationCap, Search } from "lucide-react";
 import PageTransition from "@/components/PageTransition";
+import { StayUpdated } from "@/components/Applications";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 
@@ -12,10 +13,10 @@ const CareerHub = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   const opportunities = [
-    { title: "Internships", description: "Gain hands-on experience working on cutting-edge technology projects with expert mentors.", icon: GraduationCap, path: "/internships", color: "from-blue-500/20 to-cyan-500/20", iconColor: "text-blue-400", features: ["6-month programs", "Mentorship", "Real projects", "Certification"], spots: "20+ open" },
-    { title: "Hackathon", description: "Compete in our global hackathons while solving real-world challenges.", icon: Trophy, path: "/careers/hackathon", color: "from-blue-500/20 to-rose-500/20", iconColor: "text-blue-400", features: ["48-hour challenge", "Expert judges", "Team building"], spots: "3 events" },
-    { title: "Join Dev Team", description: "Become a permanent member of our elite development team building revolutionary products.", icon: Code, path: "/careers/join-dev-team", color: "from-emerald-500/20 to-teal-500/20", iconColor: "text-emerald-400", features: ["Full-time roles", "Competitive salary", "Remote work", "Growth path"], spots: "14 roles" },
-    { title: "Other Opportunities", description: "Explore fellowships, research grants, partnerships, incubation programs, and more.", icon: Rocket, path: "/careers/other-opportunities", color: "from-orange-500/20 to-amber-500/20", iconColor: "text-orange-400", features: ["Fellowships", "Research grants", "Partnerships", "Incubation"], spots: "5 programs" },
+    { title: "Internships", description: "Gain hands-on experience working on cutting-edge technology projects with expert mentors.", icon: GraduationCap, path: "/internships", color: "from-blue-500/20 to-cyan-500/20", iconColor: "text-blue-400", features: ["6-month programs", "Mentorship", "Real projects", "Certification"] },
+    { title: "Hackathon", description: "Compete in our global hackathons while solving real-world challenges.", icon: Trophy, path: "/careers/hackathon", color: "from-blue-500/20 to-rose-500/20", iconColor: "text-blue-400", features: ["48-hour challenge", "Expert judges", "Team building"] },
+    { title: "Join Dev Team", description: "Become a permanent member of our elite development team building revolutionary products.", icon: Code, path: "/careers/join-dev-team", color: "from-emerald-500/20 to-teal-500/20", iconColor: "text-emerald-400", features: ["Full-time roles", "Remote work", "Growth path"] },
+    { title: "Other Opportunities", description: "Explore fellowships, research grants, partnerships, incubation programs, and more.", icon: Rocket, path: "/careers/other-opportunities", color: "from-orange-500/20 to-amber-500/20", iconColor: "text-orange-400", features: ["Fellowships", "Research grants", "Partnerships", "Incubation"] },
   ];
 
   const filteredOpportunities = opportunities.filter(o =>
@@ -36,9 +37,11 @@ const CareerHub = () => {
                 Build Your <span className="bg-gradient-to-r from-primary via-blue-400 to-cyan-400 bg-clip-text text-transparent">Career With Us</span>
               </h1>
               <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-                Join a team of visionaries creating technology that shapes the future. Explore opportunities and start your journey with us.
+                We're a small, early company. Here are the ways to get involved.
               </p>
             </motion.div>
+
+            <StayUpdated />
 
             <div className="space-y-6">
               {/* Search */}
@@ -63,7 +66,6 @@ const CareerHub = () => {
                           </div>
                           <div className="flex items-center justify-between mb-2">
                             <h3 className="text-lg font-bold text-white">{opp.title}</h3>
-                            <span className="text-xs text-gray-500 bg-white/5 px-2 py-1 rounded-full">{opp.spots}</span>
                           </div>
                           <p className="text-sm text-gray-400 mb-5 leading-relaxed flex-1">{opp.description}</p>
                           <div className="flex flex-wrap gap-1.5 mb-5">
@@ -91,8 +93,8 @@ const CareerHub = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {[
                     { icon: Rocket, title: "Innovation First", desc: "Work on AI, robotics, space tech pushing the boundaries of what's possible." },
-                    { icon: Users, title: "Expert Mentorship", desc: "Learn from industry leaders passionate about sharing knowledge." },
-                    { icon: Trophy, title: "Global Impact", desc: "Your work reaches millions and solves humanity's greatest challenges."},
+                    { icon: Users, title: "Expert Mentorship", desc: "Learn by building real projects with the founder." },
+                    { icon: Trophy, title: "Global Impact", desc: "Help build open tools that people can use and trust."},
                   ].map((item, i) => (
                     <motion.div key={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} transition={{ delay: i * 0.1 }}>
                       <Card className={`bg-black/40 backdrop-blur-2xl border-white/[0.08] rounded-2xl hover:border-white/20 transition-all`}>

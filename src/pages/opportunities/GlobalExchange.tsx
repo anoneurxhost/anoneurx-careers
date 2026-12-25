@@ -1,5 +1,6 @@
 import React from "react";
 import PageTransition from "@/components/PageTransition";
+import { ApplyButton, StayUpdated } from "@/components/Applications";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -80,6 +81,7 @@ const GlobalExchange = () => {
                   International opportunities and exchange programs to expand your global perspective
                 </p>
               </div>
+              <StayUpdated />
             </div>
           </section>
 
@@ -159,9 +161,9 @@ const GlobalExchange = () => {
                       </div>
 
                       <div className="flex gap-2 pt-2">
-                        <Button className="flex-1 bg-teal-600 hover:bg-teal-700 text-white">
+                        <ApplyButton className="flex-1 bg-teal-600 hover:bg-teal-700 text-white">
                           Apply
-                        </Button>
+                        </ApplyButton>
                         <Button variant="outline" className="flex-1 bg-white/10 border-white/20 text-white hover:bg-white/20">
                           Learn More
                         </Button>

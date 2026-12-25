@@ -1,5 +1,6 @@
 import React from "react";
 import PageTransition from "@/components/PageTransition";
+import { ApplyButton, StayUpdated } from "@/components/Applications";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -77,6 +78,7 @@ const StartupIncubation = () => {
                   Launch your startup with top-tier incubation and accelerator programs
                 </p>
               </div>
+              <StayUpdated />
             </div>
           </section>
 
@@ -156,9 +158,9 @@ const StartupIncubation = () => {
                       </div>
 
                       <div className="flex gap-3 pt-4">
-                        <Button className="flex-1 bg-orange-600 hover:bg-orange-700 text-white">
+                        <ApplyButton className="flex-1 bg-orange-600 hover:bg-orange-700 text-white">
                           Apply Now
-                        </Button>
+                        </ApplyButton>
                         <Button variant="outline" className="flex-1 bg-white/10 border-white/20 text-white hover:bg-white/20">
                           Program Details
                         </Button>

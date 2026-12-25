@@ -1,8 +1,9 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { FileCheck, Send, Code, Laptop, Server, Smartphone, Palette, Cloud, ArrowRight, Users, Zap } from "lucide-react";
+import { FileCheck, Send, Code, Laptop, Server, Smartphone, Palette, Cloud, Users, Zap } from "lucide-react";
 import PageTransition from "@/components/PageTransition";
+import { APPLICATIONS_OPEN, ApplyButton, StayUpdated } from "@/components/Applications";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 
@@ -10,12 +11,12 @@ const JoinDevTeam = () => {
   const navigate = useNavigate();
 
   const openPositions = [
-    { title: "Frontend Developer", icon: Laptop, skills: ["React", "TypeScript", "Tailwind"], spots: 3, level: "Mid-Senior" },
-    { title: "Backend Developer", icon: Server, skills: ["Node.js", "MongoDB", "APIs"], spots: 2, level: "Senior" },
-    { title: "Full-Stack Developer", icon: Code, skills: ["React", "Node.js", "PostgreSQL"], spots: 4, level: "Mid-Senior" },
-    { title: "Mobile Developer", icon: Smartphone, skills: ["React Native", "iOS", "Android"], spots: 2, level: "Mid" },
-    { title: "UI/UX Designer", icon: Palette, skills: ["Figma", "Adobe XD", "Design Systems"], spots: 1, level: "Senior" },
-    { title: "DevOps Engineer", icon: Cloud, skills: ["Docker", "AWS", "CI/CD"], spots: 2, level: "Senior" },
+    { title: "Frontend Developer", icon: Laptop, skills: ["React", "TypeScript", "Tailwind"], level: "Mid-Senior" },
+    { title: "Backend Developer", icon: Server, skills: ["Node.js", "MongoDB", "APIs"], level: "Senior" },
+    { title: "Full-Stack Developer", icon: Code, skills: ["React", "Node.js", "PostgreSQL"], level: "Mid-Senior" },
+    { title: "Mobile Developer", icon: Smartphone, skills: ["React Native", "iOS", "Android"], level: "Mid" },
+    { title: "UI/UX Designer", icon: Palette, skills: ["Figma", "Adobe XD", "Design Systems"], level: "Senior" },
+    { title: "DevOps Engineer", icon: Cloud, skills: ["Docker", "AWS", "CI/CD"], level: "Senior" },
   ];
 
   const perks = [
@@ -39,7 +40,7 @@ const JoinDevTeam = () => {
             <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-16">
               <Badge className="mb-6 bg-white/5 text-emerald-300 border-white/10 px-5 py-2 backdrop-blur-xl">
                 <Code className="w-4 h-4 mr-2" />
-                We're Hiring
+                Dev Team
               </Badge>
               <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white leading-tight">
                 Join Our
@@ -48,19 +49,20 @@ const JoinDevTeam = () => {
                 </span>
               </h1>
               <p className="text-lg text-gray-400 max-w-xl mx-auto mb-10">
-                Build the future of technology with a team of passionate developers. 14 open positions across 6 roles.
+                Build the future of technology with a team of passionate developers.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button variant="glass" size="lg" className="px-8" onClick={() => navigate('/careers/join-dev-team/apply')}>
+                <ApplyButton to="/careers/join-dev-team/apply" variant="glass" size="lg" className="px-8">
                   <Send className="w-5 h-5 mr-2" />
                   Apply Now
-                </Button>
+                </ApplyButton>
                 <Button variant="outline" size="lg" className="px-8" onClick={() => navigate('/verify?mode=dev-team')}>
                   <FileCheck className="w-5 h-5 mr-2" />
                   Check Status
                 </Button>
               </div>
+              <StayUpdated className="mt-10" />
             </motion.div>
           </div>
         </section>
@@ -69,8 +71,8 @@ const JoinDevTeam = () => {
         <section className="py-24 px-4">
           <div className="container mx-auto max-w-6xl">
             <div className="text-center mb-14">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">Open Positions</h2>
-              <p className="text-gray-400">Find your perfect role</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">Roles</h2>
+              <p className="text-gray-400">What the dev team covers</p>
             </div>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -78,7 +80,7 @@ const JoinDevTeam = () => {
                 const Icon = pos.icon;
                 return (
                   <motion.div key={i} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
-                    <Card className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.06] rounded-2xl hover:bg-white/[0.06] hover:border-white/[0.12] transition-all duration-300 group cursor-pointer" onClick={() => navigate('/careers/join-dev-team/apply')}>
+                    <Card className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.06] rounded-2xl hover:bg-white/[0.06] hover:border-white/[0.12] transition-all duration-300 group" onClick={APPLICATIONS_OPEN ? () => navigate('/careers/join-dev-team/apply') : undefined}>
                       <CardContent className="p-6">
                         <div className="flex items-start justify-between mb-4">
                           <div className="w-11 h-11 bg-emerald-500/10 rounded-xl flex items-center justify-center">
@@ -93,10 +95,6 @@ const JoinDevTeam = () => {
                               {skill}
                             </span>
                           ))}
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs text-gray-500">{pos.spots} position{pos.spots > 1 ? 's' : ''}</span>
-                          <ArrowRight className="w-4 h-4 text-gray-600 group-hover:text-white group-hover:translate-x-1 transition-all" />
                         </div>
                       </CardContent>
                     </Card>

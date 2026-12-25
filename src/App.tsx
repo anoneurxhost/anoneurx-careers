@@ -12,6 +12,7 @@ import { NavigationProvider } from './contexts/NavigationContext';
 import { NotificationProvider } from './contexts/NotificationContext';
 import { UserProvider } from './contexts/UserContext';
 import PublicLayout from './layouts/PublicLayout';
+import { ApplyGate } from './components/Applications';
 
 const Collaboration = React.lazy(() => import('./pages/collaboration/Collaboration'));
 const CollaborationForm = React.lazy(() => import('./pages/collaboration/CollaborationForm'));
@@ -66,16 +67,16 @@ function App() {
                     <Route path="careers" element={<CareerHub />} />
                     <Route path="careers/hackathon" element={<CareersHackathon />} />
                     <Route path="careers/hackathon/verify" element={<Navigate to="/verify?mode=hackathon" replace />} />
-                    <Route path="careers/hackathon/apply" element={<RequireAuth><CareersHackathonApply /></RequireAuth>} />
+                    <Route path="careers/hackathon/apply" element={<ApplyGate><RequireAuth><CareersHackathonApply /></RequireAuth></ApplyGate>} />
                     <Route path="careers/join-dev-team" element={<CareersJoinDevTeam />} />
                     <Route path="careers/join-dev-team/verify" element={<Navigate to="/verify?mode=dev-team" replace />} />
-                    <Route path="careers/join-dev-team/apply" element={<RequireAuth><CareersJoinDevTeamApply /></RequireAuth>} />
+                    <Route path="careers/join-dev-team/apply" element={<ApplyGate><RequireAuth><CareersJoinDevTeamApply /></RequireAuth></ApplyGate>} />
                     <Route path="careers/other-opportunities/verify" element={<Navigate to="/verify?mode=other" replace />} />
-                    <Route path="careers/join" element={<JoinUs />} />
+                    <Route path="careers/join" element={<ApplyGate><JoinUs /></ApplyGate>} />
                     <Route path="internships" element={<Internships />} />
-                    <Route path="internships/apply" element={<RequireAuth><InternshipApply /></RequireAuth>} />
-                    <Route path="internships/apply/:id" element={<RequireAuth><ProtectedInternshipApply /></RequireAuth>} />
-                    <Route path="internship-apply" element={<RequireAuth><InternshipApply /></RequireAuth>} />
+                    <Route path="internships/apply" element={<ApplyGate><RequireAuth><InternshipApply /></RequireAuth></ApplyGate>} />
+                    <Route path="internships/apply/:id" element={<ApplyGate><RequireAuth><ProtectedInternshipApply /></RequireAuth></ApplyGate>} />
+                    <Route path="internship-apply" element={<ApplyGate><RequireAuth><InternshipApply /></RequireAuth></ApplyGate>} />
                     <Route path="partnership-inquiry" element={<PartnershipInquiry />} />
                     <Route path="investment-opportunities" element={<InvestmentOpportunities />} />
                     <Route path="other-opportunities" element={<OtherOpportunities />} />
@@ -84,10 +85,10 @@ function App() {
                     <Route path="opportunities/tech-partnerships" element={<TechPartnerships />} />
                     <Route path="opportunities/startup-incubation" element={<StartupIncubation />} />
                     <Route path="opportunities/global-exchange" element={<GlobalExchange />} />
-                    <Route path="opportunities/apply" element={<RequireAuth><OtherOpportunitiesApply /></RequireAuth>} />
+                    <Route path="opportunities/apply" element={<ApplyGate><RequireAuth><OtherOpportunitiesApply /></RequireAuth></ApplyGate>} />
                     <Route path="hackathon" element={<Hackathon />} />
                     <Route path="hackathon/verify" element={<Navigate to="/verify?mode=hackathon" replace />} />
-                    <Route path="hackathon/enroll" element={<HackathonEnroll />} />
+                    <Route path="hackathon/enroll" element={<ApplyGate><HackathonEnroll /></ApplyGate>} />
                     <Route path="careers" element={<LabCareers />} />
                     <Route path="collaboration/form" element={<Navigate to="/collaboration" replace />} />
                     <Route path="careers/internship/apply" element={<Navigate to="/internships/apply" replace />} />

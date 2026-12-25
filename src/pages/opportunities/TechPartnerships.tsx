@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import PageTransition from "@/components/PageTransition";
+import { ApplyButton, StayUpdated } from "@/components/Applications";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -75,6 +76,7 @@ const TechPartnerships = () => {
                   Industry collaborations and partnerships to accelerate your technology projects
                 </p>
               </div>
+              <StayUpdated />
             </div>
           </section>
 
@@ -141,7 +143,7 @@ const TechPartnerships = () => {
                       </div>
 
                       <div className="flex gap-2 pt-2">
-                        <Button
+                        <ApplyButton
                           className="flex-1 bg-blue-600 hover:bg-blue-700 text-white"
                           onClick={() => {
                             setSelectedPartnership(partnership);
@@ -149,7 +151,7 @@ const TechPartnerships = () => {
                           }}
                         >
                           Apply for Partnership
-                        </Button>
+                        </ApplyButton>
                         <Button variant="outline" className="flex-1 bg-white/10 border-white/20 text-white hover:bg-white/20">
                           Learn More
                         </Button>

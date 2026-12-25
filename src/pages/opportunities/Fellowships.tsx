@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import PageTransition from "@/components/PageTransition";
+import { ApplyButton, StayUpdated } from "@/components/Applications";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -63,6 +64,7 @@ const Fellowships = () => {
                   Advance your research and technical skills with prestigious fellowship opportunities
                 </p>
               </div>
+              <StayUpdated />
             </div>
           </section>
 
@@ -121,7 +123,7 @@ const Fellowships = () => {
                         </ul>
                       </div>
 
-                      <Button
+                      <ApplyButton
                         className="w-full bg-blue-600 hover:bg-blue-700 text-white"
                         onClick={() => {
                           setSelectedFellowship(fellowship);
@@ -129,7 +131,7 @@ const Fellowships = () => {
                         }}
                       >
                         Apply Now
-                      </Button>
+                      </ApplyButton>
                     </CardContent>
                   </Card>
                 ))}

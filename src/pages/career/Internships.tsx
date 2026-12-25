@@ -7,16 +7,17 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import PageTransition from "@/components/PageTransition";
+import { APPLICATIONS_OPEN, ApplyButton, StayUpdated } from "@/components/Applications";
 import { motion } from "framer-motion";
 
 const Internships = () => {
   const departments = [
-    { name: "AI & Machine Learning", spots: 5, icon: "🤖" },
-    { name: "Web Development", spots: 4, icon: "🌐" },
-    { name: "Mobile Development", spots: 3, icon: "📱" },
-    { name: "Cybersecurity", spots: 2, icon: "🔒" },
-    { name: "Blockchain", spots: 3, icon: "⛓️" },
-    { name: "Robotics", spots: 2, icon: "🦾" },
+    { name: "AI & Machine Learning", icon: "🤖" },
+    { name: "Web Development", icon: "🌐" },
+    { name: "Mobile Development", icon: "📱" },
+    { name: "Cybersecurity", icon: "🔒" },
+    { name: "Blockchain", icon: "⛓️" },
+    { name: "Robotics", icon: "🦾" },
   ];
 
   const benefits = [
@@ -63,12 +64,10 @@ const Internships = () => {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link to="/internship-apply">
-                  <Button variant="glass" size="lg" className="px-8">
-                    <UserPlus className="w-5 h-5 mr-2" />
+                <ApplyButton to="/internship-apply" variant="glass" size="lg" className="px-8">
+                  <UserPlus className="w-5 h-5 mr-2" />
                     Apply Now
-                  </Button>
-                </Link>
+                </ApplyButton>
                 <Link to="/verify?mode=internship">
                   <Button variant="outline" size="lg" className="px-8">
                     <FileCheck className="w-5 h-5 mr-2" />
@@ -76,6 +75,7 @@ const Internships = () => {
                   </Button>
                 </Link>
               </div>
+              <StayUpdated className="mt-10" />
             </motion.div>
 
             {/* Department chips */}
@@ -89,7 +89,6 @@ const Internships = () => {
                 <div key={i} className="flex items-center gap-2 bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-full px-4 py-2.5 text-sm">
                   <span>{dept.icon}</span>
                   <span className="text-gray-300">{dept.name}</span>
-                  <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">{dept.spots} spots</span>
                 </div>
               ))}
             </motion.div>
@@ -166,14 +165,12 @@ const Internships = () => {
               <CardContent className="p-10 md:p-14 text-center">
                 <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Ready to Start?</h2>
                 <p className="text-gray-400 mb-8 max-w-lg mx-auto">
-                  Applications are open. Join hundreds of interns who've launched their careers with us.
+                  {APPLICATIONS_OPEN ? "Applications are open." : "Applications are closed right now. Follow us to hear when they open."}
                 </p>
-                <Link to="/internship-apply">
-                  <Button variant="glass" size="lg" className="px-10">
-                    Apply for Internship
+                <ApplyButton to="/internship-apply" variant="glass" size="lg" className="px-10">
+                  Apply for Internship
                     <ArrowRight className="w-5 h-5 ml-2" />
-                  </Button>
-                </Link>
+                </ApplyButton>
               </CardContent>
             </Card>
           </div>
